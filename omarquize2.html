@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Omar Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            padding: 20px;
+            text-align: center;
+        }
+        .quiz-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #ccc;
+            width: 90%;
+            max-width: 500px;
+            margin: auto;
+        }
+        h2 { color: #222; }
+        button {
+            padding: 10px 20px;
+            background: #1e90ff;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        button:hover { background: #0a74d6; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Omar Quiz Game</h2>
+
+    <form id="quizForm">
+        <p>1. Omar er favourite colour?</p>
+        <input type="radio" name="q1" value="blue"> Blue <br>
+        <input type="radio" name="q1" value="red"> Red <br>
+        <input type="radio" name="q1" value="green"> Green <br><br>
+
+        <p>2. Omar er favourite western food?</p>
+        <input type="radio" name="q2" value="burger"> Burger <br>
+        <input type="radio" name="q2" value="pizza"> Pizza <br>
+        <input type="radio" name="q2" value="pasta"> Pasta <br><br>
+
+        <p>3. Omar er favourite game?</p>
+        <input type="radio" name="q3" value="cr"> Clash Royale <br>
+        <input type="radio" name="q3" value="pubg"> PUBG <br>
+        <input type="radio" name="q3" value="valo"> Valorant <br><br>
+
+        <p>4. Omar er favourite drink?</p>
+        <input type="radio" name="q4" value="coffee"> Coffee <br>
+        <input type="radio" name="q4" value="tea"> Tea <br>
+        <input type="radio" name="q4" value="juice"> Juice <br><br>
+
+        <p>5. Omar er favourite movie konta?</p>
+        <input type="radio" name="q5" value="shawshank"> Shawshank Redemption <br>
+        <input type="radio" name="q5" value="pianist"> The Pianist <br>
+        <input type="radio" name="q5" value="interstellar"> Interstellar <br><br>
+
+        <button type="button" onclick="checkScore()">Submit</button>
+    </form>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+function checkScore() {
+    let score = 0;
+
+    if (document.querySelector('input[name="q1"]:checked')?.value === "blue") score += 2;
+    if (document.querySelector('input[name="q2"]:checked')?.value === "pasta") score += 2;
+    if (document.querySelector('input[name="q3"]:checked')?.value === "cr") score += 2;
+    if (document.querySelector('input[name="q4"]:checked')?.value === "coffee") score += 2;
+    if (document.querySelector('input[name="q5"]:checked')?.value === "shawshank") score += 2;
+
+    document.getElementById("result").innerText = "Your Score: " + score + " / 10";
+}
+</script>
+
+</body>
+</html>
